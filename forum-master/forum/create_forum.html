@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Жаңа тақырып ашу — Студенттік Форум</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Жаңа тақырып ашу</h2>
+        
+        {{if .Error}}
+            <p style="color: red;">{{.Error}}</p>
+        {{end}}
+
+        <form method="POST" action="/save_forum">
+            <label>Тақырып аты:</label><br>
+            <input type="text" name="title" required><br><br>
+
+            <label>Сипаттама:</label><br>
+            <textarea name="description" rows="4" required></textarea><br><br>
+
+            <label>Категория:</label><br>
+            <select name="category_id" required>
+                {{range .Categories}}
+                    <option value="{{.Id}}">{{.Name}}</option>
+                {{else}}
+                    <option disabled>Категориялар жоқ</option>
+                {{end}}
+            </select><br><br>
+
+            <button type="submit">Ашу</button>
+        </form>
+        <br>
+        <a href="/">← Артқа</a>
+    </div>
+</body>
+</html>

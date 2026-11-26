@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Жаңа тақырып ашу</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>🚀 Жаңа тақырып бастау</h2>
+        <form action="/save_topic" method="POST">
+            <input type="hidden" name="forum_id" value="{{.ForumId}}">
+            
+            <label>Тақырып атауы:</label>
+            <input type="text" name="title" required>
+            
+            <label>Хабарлама:</label>
+            <textarea name="content" required></textarea>
+            
+            <button type="submit">Жариялау</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Студенттік Форум</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>📘 Студенттік Форум</h1>
+        <div class="user">
+            {{if .Username}}
+                Ассалаумағалейкум, {{.Username}} | <a href="/logout">Шығу</a>
+            {{else}}
+                <a href="/login">Кіру</a> | <a href="/register">Регистрация</a>
+            {{end}}
+        </div>
+    </div>
+
+    <div class="main-container">
+        <h2 class="welcome-title">Форумға қош келдініз!</h2>
+
+        <div class="forum-actions">
+            <a class="btn" href="/create_forum">➕ Жаңа тақырып бастау</a>
+        </div>
+
+        <div class="forum-list">
+            {{range .Forums}}
+            <div class="forum-card">
+                <a href="/forum?id={{.ID}}" class="forum-title">
+                    {{.Title}}
+                </a>
+                <p class="forum-description">{{.Description}}</p>
+                <p class="topic-count">📌 Тем: {{.TopicCount}}</p>
+            </div>
+            {{else}}
+                <p>Форумов пока нет.</p>
+            {{end}}
+        </div>
+    </div>
+</body>
+</html>

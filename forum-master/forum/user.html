@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Username}} профилі</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>👤 Жеке кабинет</h1>
+        <div class="nav">
+            <a href="/">Басты бет</a> | <a href="/logout">Шығу</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="profile-card" style="display: flex; gap: 20px; background: rgba(255,255,255,0.9); padding: 20px; border-radius: 10px;">
+            <div class="avatar-section">
+                {{if .Avatar}}
+                    <img src="/static/avatars/{{.Avatar}}" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;">
+                {{else}}
+                    <div style="width: 150px; height: 150px; background: #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center;">Фото жоқ</div>
+                {{end}}
+                
+                <form action="/upload_avatar" method="POST" enctype="multipart/form-data" style="margin-top: 10px;">
+                    <input type="file" name="avatar" accept="image/*" required>
+                    <button type="submit">Жүктеу</button>
+                </form>
+            </div>
+
+            <div class="info-section">
+                <h2>Аты-жөні: {{.Username}}</h2>
+                <p>Тіркелген күні: {{.RegDate}}</p>
+                <p>ID: <small>{{.ID}}</small></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Forum.Title}} — Студенттік Форум</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>📘 Мой Форум</h1>
+    </header>
+
+    <div class="container">
+        <h2>{{.Forum.Title}}</h2>
+        <p>{{.Forum.Description}}</p>
+
+        <a href="/">← Назад</a>
+        <hr>
+
+        <h3>Темы:</h3>
+
+        <div class="topics-list">
+            {{range .Topics}}
+                <div class="topic-card">
+                    <a href="/topic?id={{.ID}}">{{.Title}}</a>
+                    <p>Автор: {{.AuthorName}} | {{.CreatedAt}}</p>
+                </div>
+            {{else}}
+                <p>Бұл форумда әлі тақырыптар жоқ.</p>
+            {{end}}
+        </div>
+
+        {{if .IsLoggedIn}}
+            <br>
+            <a href="/create_topic?forum_id={{.Forum.ID}}" class="btn">➕ Жаңа тақырып ашу</a>
+        {{else}}
+            <p><a href="/login">Войдите</a>, чтобы создавать темы.</p>
+        {{end}}
+    </div>
+</body>
+</html>

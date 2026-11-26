@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.rating-positive { color: green; font-weight: bold; }
+.rating-negative { color: red; font-weight: bold; }
+
+.body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fa;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.header {
+    position: relative;
+    height: 60px;
+    background-color: #1976d2;
+    color: white;
+    padding: 15px 30px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.user {
+    position: absolute;
+    right: 45px;
+    top: 20px;
+    color: white;
+    font-size: large;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+
+.forum-block {
+    background-color: rgb(217, 211, 211);
+    border: 1px solid #9d9797;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.forum-block a {
+    color: #1976d2;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.forum-block a:hover {
+    text-decoration: underline;
+}
+
+/* Кнопка */
+.btn, input[type="submit"] {
+    background-color: #398fe4;
+    border: none;
+    padding: 10px 16px;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.btn-cancel {
+    color: #888;
+    text-decoration: none;
+    font-size: 14px;
+    margin-left: 15px;
+}
+
+.btn-cancel:hover {
+    color: #333;
+    text-decoration: underline;
+}
+
+.btn:hover, input[type="submit"]:hover {
+    background-color: #125ea5;
+}
+
+/* Ссылки */
+.a {
+    color: #1976d2;
+}
+
+.a:hover {
+    text-decoration: underline;
+}
+
+/* Формы */
+.input[type="text"], input[type="password"], textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 9px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+/* Пост */
+.post {
+    border-bottom: 1px solid #e0e0e0;
+    padding: 10px 0;
+    color: #333;
+}
+
+.post strong {
+    color: #1976d2;
+}
+
+.post-time {
+    color: #999;
+    font-size: 0.9em;
+}
+
+/* Сообщение */
+.message-box {
+    background-color: #f0f8ff;
+    padding: 10px;
+    border-left: 4px solid #1976d2;
+    margin-bottom: 20px;
+}
+
+/* Центр */
+.center {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.container {
+    max-width: 700px;
+    background-color: #8eb5f8;
+    color: white;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: sans-serif;
+}
+
+.posts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: black;
+}
+
+.post {
+    background-color: white;
+    padding: 12px 16px;
+    border-radius: 16px;
+    max-width: 80%;
+    word-wrap: break-word;
+    color: black;
+}
+
+.post strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+form input {
+    height: 20px;
+    padding-left: 10px;
+    border-radius: 55px;
+    font-size: medium;
+}
+
+form textarea {
+    width: 96%;
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    resize: vertical;
+    font-family: sans-serif;
+}
+
+form button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #447beb;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.main-container {
+    max-width: 800px;
+    min-height: 400px; /* Пусть тянется вниз сколько угодно */
+    margin: 40px auto;
+    padding: 20px 35px 20px;
+    background-color: #faf7f7;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.welcome-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #1976d2;
+}
+
+.forum-actions {
+    text-align: right;
+    margin-bottom: 20px;
+}
+.forum-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 900px; /* Чтобы форум не растягивался на ультра-широких мониторах */
+    margin: 0 auto;   /* Центрируем список */
+}
+
+.forum-card {
+    min-height: 100px;
+    padding: 20px 25px; /* Увеличили внутренние отступы */
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.9); /* Полупрозрачный белый, чтобы фон просвечивал */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);    /* Тень помягче и побольше */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column; /* Контент внутри идет сверху вниз */
+}
+
+.forum-card:hover {
+    background-color: #ffffff;
+    transform: translateY(-3px); /* Эффект «всплытия» при наведении */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.forum-title {
+    font-size: 22px; /* Заголовок побольше */
+    font-weight: 700;
+    color: #1a73e8;
+    text-decoration: none;
+    margin-bottom: 5px;
+}
+
+.forum-description {
+    font-size: 15px;
+    line-height: 1.5; /* Расстояние между строками текста */
+    color: #444;
+    margin-bottom: 15px;
+}
+
+.topic-count {
+    font-size: 14px;
+    color: #777;
+    background: #f1f3f4; /* Небольшая подложка для счетчика */
+    padding: 4px 10px;
+    border-radius: 20px;
+    align-self: flex-start; /* Чтобы подложка была только по размеру текста */
+}

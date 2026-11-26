@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Topic.Title}} — Студенттік Форум</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>{{.Topic.Title}}</h2>
+        <p><em>Автор: {{.Topic.AuthorName}} | {{.Topic.CreatedAt}}</em></p>
+
+        <div class="posts">
+            {{range .Posts}}
+                <div class="post">
+                    <strong>{{.AuthorName}}:</strong>
+                    <p>{{.Content}}</p>
+                    <small>{{.CreatedAt}}</small>
+                    <div class="rating">
+                        <a href="/vote?post_id={{.ID}}&val=1">👍</a>
+                        <span style="color: {{if gt .Rating 0}}green{{else if lt .Rating 0}}red{{else}}black{{end}}">
+                            {{if gt .Rating 0}}+{{end}}{{.Rating}}
+                        </span>
+                        <a href="/vote?post_id={{.ID}}&val=-1">👎</a>
+                    </div>
+                </div>
+            {{else}}
+                <p>Сообщений пока нет.</p>
+            {{end}}
+        </div>
+
+        {{if .IsLoggedIn}}
+            <form id="postForm" method="POST" action="/save_post">
+                <input type="hidden" name="topic_id" value="{{.Topic.ID}}">
+                <label>Ваше сообщение:</label><br>
+                <textarea name="content" rows="4" required></textarea><br><br>
+                <button type="submit">Отправить</button>
+            </form>
+        {{else}}
+            <p><a href="/login">Войдите</a>, чтобы оставить сообщение.</p>
+        {{end}}
+
+        <div class="navigation">
+            <a href="/forum?id={{.Topic.ForumID}}" class="btn-back">← Форумға қайту</a>
+        </div>
+    </div>
+
+    <script>
+        const textarea = document.querySelector('textarea');
+        const form = document.getElementById('postForm');
+
+        if (textarea && form) {
+            textarea.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    form.submit();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
